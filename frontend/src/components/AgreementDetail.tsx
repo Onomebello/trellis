@@ -3,6 +3,7 @@ import MilestoneActions from './MilestoneActions'
 import MilestoneAmount from './MilestoneAmount'
 import CopyButton from './CopyButton'
 import ProofLink from './ProofLink'
+import { truncateAgreementId } from '../lib/format'
 import type { Agreement } from '../lib/soroban'
 
 interface AgreementDetailProps {
@@ -23,7 +24,9 @@ export default function AgreementDetail({ agreement, onUpdate, totalAmount }: Ag
           <div className="flex items-center justify-between">
             <span className="text-gray-400 dark:text-gray-400 light:text-gray-600">Agreement ID</span>
             <div className="flex items-center gap-2">
-              <ExplorerLink type="contract" value={agreement.agreement_id} />
+              <span className="font-mono text-sm text-white dark:text-white light:text-gray-900">
+                {truncateAgreementId(agreement.agreement_id)}
+              </span>
               <CopyButton text={agreement.agreement_id} label="Copy agreement ID" />
             </div>
           </div>
