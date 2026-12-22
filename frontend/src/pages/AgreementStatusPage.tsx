@@ -89,8 +89,8 @@ function AgreementStatusPage() {
           Search
         </button>
       </form>
-      {validationError && (
-        <p className="mt-2 text-red-400 text-sm">{validationError}</p>
+      {inlineError && (
+        <p role="alert" className="mt-2 text-red-400 text-sm">{inlineError}</p>
       )}
 
       {/* Loading State */}
